@@ -5,6 +5,7 @@ import { DecisionLab } from './components/DecisionLab';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { OutcomeComparison } from './components/OutcomeComparison';
+import { ResetConfirmDialog } from './components/ResetConfirmDialog';
 import { RippleEffectEngine } from './components/RippleEffectEngine';
 import { SavedScenariosBar } from './components/SavedScenariosBar';
 import { DEFAULT_PRESET_ID } from './data/presets';
@@ -49,8 +50,10 @@ export default function App() {
     type: 'success' | 'error';
     text: string;
   } | null>(null);
+  const [isResetDialogOpen, setIsResetDialogOpen] = useState<boolean>(false);
 
   const feedbackTimerRef = useRef<number | null>(null);
+  const resetButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const loaded = loadSavedScenarios();
@@ -172,14 +175,28 @@ export default function App() {
     }
   };
 
-  const handleReset = () => {
+  const handleRequestReset = () => {
+    setIsResetDialogOpen(true);
+  };
+
+  const handleCancelReset = () => {
+    setIsResetDialogOpen(false);
+    setAnnouncement('Reset cancelled. Current scenario unchanged.');
+    window.requestAnimationFrame(() => resetButtonRef.current?.focus());
+  };
+
+  const handleConfirmReset = () => {
     const freshInputs = createInputsFromPreset(DEFAULT_PRESET_ID);
     const freshResult = runSimulation(freshInputs, 1);
     setDraft(freshResult.inputs);
     setResult(freshResult);
     setSelectedNodeId('A-medium');
     setSaveMessage(null);
-    setAnnouncement('Reset Tomorrow Lens to the default Exam Strategy scenario.');
+    setIsResetDialogOpen(false);
+    setAnnouncement(
+      'Reset Tomorrow Lens to the default Exam Strategy scenario. Saved scenarios preserved.',
+    );
+    window.requestAnimationFrame(() => resetButtonRef.current?.focus());
   };
 
   const handleJumpToSaved = () => {
@@ -194,7 +211,8 @@ export default function App() {
 
       <Header
         savedCount={savedScenarios.length}
-        onReset={handleReset}
+        resetButtonRef={resetButtonRef}
+        onReset={handleRequestReset}
         onJumpToSaved={handleJumpToSaved}
       />
 
@@ -257,6 +275,14 @@ export default function App() {
           </span>
         </div>
       </footer>
+
+      <ResetConfirmDialog
+        isOpen={isResetDialogOpen}
+        savedCount={savedScenarios.length}
+        currentTitle={draft.decisionTitle.trim() || result.inputs.decisionTitle}
+        onCancel={handleCancelReset}
+        onConfirm={handleConfirmReset}
+      />
     </div>
   );
 }

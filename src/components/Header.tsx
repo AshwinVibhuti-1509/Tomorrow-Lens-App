@@ -1,7 +1,9 @@
+import type { RefObject } from 'react';
 import { Archive, RotateCcw } from 'lucide-react';
 
 interface HeaderProps {
   savedCount: number;
+  resetButtonRef?: RefObject<HTMLButtonElement | null>;
   onReset: () => void;
   onJumpToSaved: () => void;
 }
@@ -35,7 +37,12 @@ export function TomorrowLensLogo() {
   );
 }
 
-export function Header({ savedCount, onReset, onJumpToSaved }: HeaderProps) {
+export function Header({
+  savedCount,
+  resetButtonRef,
+  onReset,
+  onJumpToSaved,
+}: HeaderProps) {
   return (
     <header className="site-header">
       <div className="container header-inner">
@@ -68,6 +75,7 @@ export function Header({ savedCount, onReset, onJumpToSaved }: HeaderProps) {
           </button>
 
           <button
+            ref={resetButtonRef}
             type="button"
             className="btn btn-outline btn-sm"
             onClick={onReset}
