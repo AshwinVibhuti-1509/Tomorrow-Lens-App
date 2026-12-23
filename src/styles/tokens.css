@@ -1,0 +1,116 @@
+/* ==========================================================================
+   TOMORROW LENS — CENTRALIZED DESIGN TOKENS
+   Mission 02 Theme: Warm Ivory · Graphite · Burnished Copper
+   All colors, typography, spacing, borders, shadows, and motion live here
+   so future missions can re-theme the entire instrument from one file.
+   ========================================================================== */
+
+:root {
+  /* Core surfaces */
+  --color-canvas: #f4efe6;
+  --color-canvas-subtle: #ebe2d4;
+  --color-canvas-grid: rgba(94, 83, 66, 0.11);
+  --color-surface: #faf7f1;
+  --color-surface-raised: #fffdf9;
+  --color-surface-inset: #e8dfd0;
+  --color-surface-hover: #f2ebe0;
+  --color-surface-ink: #1b1e21;
+  --color-surface-ink-elevated: #262a2f;
+
+  /* Typography colors */
+  --color-ink: #1c1f22;
+  --color-ink-secondary: #43474d;
+  --color-ink-muted: #5d6269;
+  --color-ink-on-dark: #f5f0e7;
+  --color-ink-on-dark-muted: #bab4a8;
+
+  /* Structural borders */
+  --color-border: #cfc3b0;
+  --color-border-strong: #9c8f7b;
+  --color-border-subtle: #e0d7c7;
+  --color-border-on-dark: rgba(245, 240, 231, 0.16);
+
+  /* Burnished copper brand accent */
+  --color-accent: #a65728;
+  --color-accent-strong: #85421b;
+  --color-accent-bright: #cf7d46;
+  --color-accent-soft: #f2e1d3;
+  --color-accent-ring: rgba(166, 87, 40, 0.28);
+
+  /* Branch A (Copper) vs Branch B (Oxidized Slate Graphite) */
+  --color-branch-a: #a65728;
+  --color-branch-a-strong: #7e3d17;
+  --color-branch-a-soft: #f3e2d4;
+  --color-branch-a-halo: rgba(166, 87, 40, 0.16);
+
+  --color-branch-b: #2e4857;
+  --color-branch-b-strong: #1d303b;
+  --color-branch-b-soft: #dde6eb;
+  --color-branch-b-halo: rgba(46, 72, 87, 0.16);
+
+  /* Semantic delta & signal states */
+  --color-positive: #286147;
+  --color-positive-soft: #dbeae2;
+  --color-caution: #8c5a10;
+  --color-caution-soft: #f5e8ce;
+  --color-negative: #8c3128;
+  --color-negative-soft: #f4dcd9;
+
+  /* Ripple driver highlights */
+  --color-driver-effort: #a65728;
+  --color-driver-consistency: #286147;
+  --color-driver-time: #2e4857;
+
+  /* Typography */
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Cascadia Mono', Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.84rem;
+  --text-base: 0.95rem;
+  --text-md: 1.05rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.65rem;
+  --text-hero: clamp(1.9rem, 3.1vw, 2.75rem);
+
+  --leading-tight: 1.12;
+  --leading-snug: 1.32;
+  --leading-normal: 1.55;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 2.5rem;
+  --space-9: 3.5rem;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Shadows — restrained physical-instrument elevation */
+  --shadow-subtle: 0 1px 2px rgba(28, 31, 34, 0.05);
+  --shadow-panel:
+    0 1px 2px rgba(28, 31, 34, 0.05),
+    0 10px 26px -14px rgba(56, 44, 30, 0.14);
+  --shadow-card: 0 6px 18px -12px rgba(28, 31, 34, 0.18);
+  --shadow-focus: 0 0 0 3px var(--color-accent-ring);
+
+  /* Layout */
+  --container-max: 1360px;
+  --header-height: 64px;
+
+  /* Motion */
+  --ease-instrument: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 260ms;
+  --duration-slow: 520ms;
+}
